@@ -25,8 +25,21 @@ jobs:
 
       - name: Build APK
         shell: bash
+        env:
+          UPLOAD_PASSWORD: ${{ secrets.UPLOAD_PASSWORD }}
         run: |
           set -o pipefail
+          # 스토어용 번들 서명: GitHub 비밀값 UPLOAD_PASSWORD가 있으면 저장소의 업로드 키로 자동 서명
+          if [ -n "$UPLOAD_PASSWORD" ]; then
+            export UPLOAD_KEYSTORE="$GITHUB_WORKSPACE/signing/juya-upload.jks"
+            export UPLOAD_STORE_PASSWORD="$UPLOAD_PASSWORD"
+            export UPLOAD_KEY_PASSWORD="$UPLOAD_PASSWORD"
+            export UPLOAD_KEY_ALIAS="upload"
+            echo "서명 키 사용"
+          elif [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "::error::UPLOAD_PASSWORD 비밀값이 없어요. 스토어용 파일은 서명이 있어야 Play에 올라가요."
+            exit 1
+          fi
           # 스토어용 번들(.aab)은 직접 실행(workflow_dispatch)했을 때만 만든다 — 평소엔 설치용 APK만
           TASKS="assembleDebug"
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then TASKS="assembleDebug bundleRelease"; fi
@@ -47,6 +60,7 @@ jobs:
           fi
 
       - uses: actions/upload-artifact@v4
+        continue-on-error: true
         with:
           name: SalimAlimi-${{ github.run_number }}
           path: SalimAlimi-${{ github.run_number }}.apk
