@@ -1,0 +1,43 @@
+name: 아이폰 앱 만들어 보기
+
+on:
+  push:
+    branches: [ iphone ]
+    paths: [ 'ios/**', 'app/src/main/assets/**', '.github/workflows/iphone-check.yml' ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: 준비
+        run: |
+          xcodebuild -version
+          brew install xcodegen
+          python3 ios/Tools/prepare.py
+          cd ios && xcodegen generate
+      - name: 만들기 (시뮬레이터용)
+        run: |
+          set -o pipefail
+          cd ios
+          xcodebuild -project Salim.xcodeproj -scheme Salim -configuration Debug -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build 2>&1 | tee build.log | grep -E "error:|warning: .*App/|BUILD" || true
+          grep -q "BUILD SUCCEEDED" build.log
+      - name: 만들기 (앱스토어용 설정으로도 되는지)
+        run: |
+          cd ios
+          xcodebuild -project Salim.xcodeproj -scheme Salim -configuration Release -sdk iphoneos \
+            -destination 'generic/platform=iOS' -derivedDataPath build-rel CODE_SIGNING_ALLOWED=NO build > rel.log 2>&1 || { grep -E "error:" rel.log; exit 1; }
+          grep "BUILD SUCCEEDED" rel.log
+      - name: 가상 아이폰에서 켜 보기
+        run: bash ios/Tools/simulate.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: iphone-check
+          path: ios/shots/

@@ -1,0 +1,66 @@
+name: Salim
+options:
+  bundleIdPrefix: com.juya
+  deploymentTarget:
+    iOS: "16.0"
+  developmentLanguage: ko
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    TARGETED_DEVICE_FAMILY: "1"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  Salim:
+    type: application
+    platform: iOS
+    sources:
+      - App
+      - Resources
+      - path: Web
+        type: folder
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.juya.salim
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        GENERATE_INFOPLIST_FILE: NO
+        CODE_SIGN_STYLE: Automatic
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: 집 도우미
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleLocalizations: [ko, pt-BR]
+        LSRequiresIPhoneOS: true
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIUserInterfaceStyle: Light
+        ITSAppUsesNonExemptEncryption: false
+        NSMicrophoneUsageDescription: 🎤를 눌렀을 때 산 물건이나 해먹은 음식을 말로 입력하려고 마이크를 써요.
+        NSSpeechRecognitionUsageDescription: 말한 내용을 글자로 바꾸려고 음성 인식을 써요. 녹음은 저장하지 않아요.
+        NSCameraUsageDescription: 영수증 QR 코드나 영수증 사진을 찍어서 산 물건을 자동으로 넣으려고 카메라를 써요.
+        NSAppTransportSecurity:
+          NSExceptionDomains:
+            fazenda.sp.gov.br:
+              NSIncludesSubdomains: true
+              NSExceptionAllowsInsecureHTTPLoads: true
+              NSExceptionRequiresForwardSecrecy: false
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+          UISceneConfigurations:
+            UIWindowSceneSessionRoleApplication:
+              - UISceneConfigurationName: Default
+                UISceneDelegateClassName: $(PRODUCT_MODULE_NAME).SceneDelegate
+        UIApplicationShortcutItems:
+          - UIApplicationShortcutItemType: talk
+            UIApplicationShortcutItemTitle: shortcut_talk
+            UIApplicationShortcutItemIconType: UIApplicationShortcutIconTypeAudio
+          - UIApplicationShortcutItemType: diary
+            UIApplicationShortcutItemTitle: shortcut_diary
+            UIApplicationShortcutItemIconType: UIApplicationShortcutIconTypeCompose
+schemes:
+  Salim:
+    build:
+      targets: {Salim: all}

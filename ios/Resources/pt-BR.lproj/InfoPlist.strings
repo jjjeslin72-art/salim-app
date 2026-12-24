@@ -1,0 +1,6 @@
+"CFBundleDisplayName" = "Ajudante da Casa";
+"shortcut_talk" = "Falar";
+"shortcut_diary" = "Diário falado";
+"NSMicrophoneUsageDescription" = "O microfone é usado só quando você toca no 🎤 para dizer o que comprou ou cozinhou.";
+"NSSpeechRecognitionUsageDescription" = "O reconhecimento de fala transforma o que você diz em texto. Nenhum áudio é guardado.";
+"NSCameraUsageDescription" = "A câmera é usada para ler o QR code ou tirar foto do cupom fiscal e lançar os itens.";
