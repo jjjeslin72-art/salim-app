@@ -44,6 +44,11 @@ sub(r'(오케이\\s*구글|헤이\\s*구글|ok\\s*google)?', r'(시리야|헤이
 # 아이폰은 앱이 집중 모드(방해 금지)를 무시할 수 없음 → 그 선택은 빼고 안내만
 between('<label class="f">${L("핸드폰이 \'방해 금지 모드\'일 때"', '`;\n  const v=$("aVol")', '<p class="muted" style="margin:10px 0 0">${L("아이폰의 집중 모드(방해 금지)가 켜져 있으면 조용히 와요.","No modo Foco do iPhone, o aviso chega em silêncio.")}</p>')
 
+# 아이폰은 버튼 글자가 기본으로 파란색이라 원래 글자색으로
+sub("<style>\n  :root{", "<style>\n  button{color:var(--ink)}\n  :root{")
+# 알림 허용은 첫 안내를 읽고 시작을 누른 다음에 물어봄
+sub("const done=c=>{local.aiConsent=c;local.welcomed=true;saveLocal();closeModal();renderPriv();};", "const done=c=>{local.aiConsent=c;local.welcomed=true;saveLocal();closeModal();renderPriv();if(APP)Android.askNotify();};")
+
 # 문서는 앱 안에 넣어 둔 것을 보여 줌
 sub('<iframe src="${file}#${local.lang}"', '<iframe id="docFrame"')
 sub('$("mCancel").onclick=closeModal; $("dWeb").onclick=()=>openUrl(file', '$("docFrame").srcdoc=(window.__DOCS[file]||"").replace("__LANG__",local.lang); $("mCancel").onclick=closeModal; $("dWeb").onclick=()=>openUrl(file')

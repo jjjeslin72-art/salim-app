@@ -62,7 +62,7 @@ final class MainViewController: UIViewController, WKScriptMessageHandler, WKNavi
         const p=(f,...a)=>window.webkit.messageHandlers.salim.postMessage({f,a});
         window.Android={isApp:()=>true,loadState:()=>I.state,soundTitle:()=>I.title,
           launchMode:()=>{const m=I.launch;I.launch="none";return m;}};
-        for(const f of ["saveState","startVoice","startListen","startListenMode","stopListen","scanQr","pickReceipt","share","testNotify","setAlarmPrefs","pickSound","previewSound","speak","openUrl","pinShortcut","renameShortcut","openApp"]) window.Android[f]=(...a)=>p(f,...a);
+        for(const f of ["saveState","startVoice","startListen","startListenMode","stopListen","scanQr","pickReceipt","share","testNotify","askNotify","setAlarmPrefs","pickSound","previewSound","speak","openUrl","pinShortcut","renameShortcut","openApp"]) window.Android[f]=(...a)=>p(f,...a);
         })();
         """
         let uc = web.configuration.userContentController
@@ -85,7 +85,7 @@ final class MainViewController: UIViewController, WKScriptMessageHandler, WKNavi
     func webView(_ w: WKWebView, didFinish n: WKNavigation!) {
         ready = true
         if !Router.launch.isEmpty { let m = Router.launch; Router.launch = ""; appOpened(m) }
-        Notifier.ask { _ in Notifier.schedule() }
+        if Store.d.bool(forKey: "welcomed") { Notifier.ask { _ in Notifier.schedule() } }
         #if DEBUG
         SelfTest.run(web)
         #endif
@@ -129,6 +129,7 @@ final class MainViewController: UIViewController, WKScriptMessageHandler, WKNavi
         case "pickReceipt": pickReceipt(s)
         case "share": share(s)
         case "testNotify": testNotify()
+        case "askNotify": Store.d.set(true, forKey: "welcomed"); Notifier.ask { _ in Notifier.schedule() }
         case "setAlarmPrefs": Store.alarm = s; Notifier.scheduleSoon()
         case "pickSound": pickSound()
         case "previewSound": preview()

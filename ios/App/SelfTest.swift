@@ -19,6 +19,8 @@ enum SelfTest {
         let env = ProcessInfo.processInfo.environment
         web.callAsyncJavaScript(setup, arguments: ["lang": env["SALIM_LANG"] ?? "ko", "tab": env["SALIM_TAB"] ?? "v-home", "js": env["SALIM_JS"] ?? ""], in: nil, in: .page) { r in
             var out = "\(step) \(r)\n"
+            // 가상 아이폰에서는 허용 버튼을 누를 사람이 없어서 '조용한 알림' 허용으로 점검
+            UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .provisional]) { ok, _ in DispatchQueue.main.async { out += "auth=\(ok)\n"
             Notifier.schedule {
                 UNUserNotificationCenter.current().getPendingNotificationRequests { q in
                     let daily = q.filter { $0.identifier.hasPrefix("day-") }
@@ -29,6 +31,7 @@ enum SelfTest {
                     try? out.write(to: u, atomically: true, encoding: .utf8)
                 }
             }
+            } }
         }
     }
 }
