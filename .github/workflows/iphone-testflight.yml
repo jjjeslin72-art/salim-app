@@ -1,0 +1,49 @@
+name: 아이폰 앱을 TestFlight로 보내기
+
+# 직접 눌렀을 때만 실행. 애플 개발자 등록 후 아래 비밀값 4개가 있어야 함:
+#   APPLE_TEAM_ID, ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8 (App Store Connect API 키 파일 내용)
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+jobs:
+  testflight:
+    runs-on: macos-26
+    timeout-minutes: 60
+    env:
+      TEAM: ${{ secrets.APPLE_TEAM_ID }}
+      KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ISSUER: ${{ secrets.ASC_ISSUER_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: 비밀값 확인
+        env:
+          P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          for v in TEAM KEY_ID ISSUER P8; do [ -n "${!v}" ] || { echo "::error::비밀값이 없어요: $v"; exit 1; }; done
+          printf '%s' "$P8" > "$RUNNER_TEMP/key.p8"
+      - name: 준비
+        run: |
+          brew install xcodegen
+          python3 ios/Tools/prepare.py
+          cd ios && xcodegen generate
+      - name: 만들고 TestFlight로 보내기
+        run: |
+          cd ios
+          AUTH=(-allowProvisioningUpdates -authenticationKeyPath "$RUNNER_TEMP/key.p8" -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER")
+          xcodebuild -project Salim.xcodeproj -scheme Salim -configuration Release -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/Salim.xcarchive" DEVELOPMENT_TEAM="$TEAM" CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" "${AUTH[@]}" archive
+          cat > "$RUNNER_TEMP/export.plist" <<P
+          <?xml version="1.0" encoding="UTF-8"?>
+          <plist version="1.0"><dict>
+          <key>method</key><string>app-store-connect</string>
+          <key>destination</key><string>upload</string>
+          <key>teamID</key><string>$TEAM</string>
+          </dict></plist>
+          P
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/Salim.xcarchive" -exportOptionsPlist "$RUNNER_TEMP/export.plist" \
+            -exportPath "$RUNNER_TEMP/out" "${AUTH[@]}"
+      - name: 키 파일 지우기
+        if: always()
+        run: rm -f "$RUNNER_TEMP/key.p8"
