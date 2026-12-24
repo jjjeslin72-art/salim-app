@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   check:
@@ -36,8 +36,10 @@ jobs:
           grep "BUILD SUCCEEDED" rel.log
       - name: 가상 아이폰에서 켜 보기
         run: bash ios/Tools/simulate.sh
-      - uses: actions/upload-artifact@v4
+      - name: 화면 사진 남기기 (iphone-shots 브랜치, 매번 새로 덮어씀)
         if: always()
-        with:
-          name: iphone-check
-          path: ios/shots/
+        run: |
+          [ -d ios/shots ] || exit 0
+          cd ios/shots && git init -q -b iphone-shots && git add . 
+          git -c user.name=github-actions -c user.email=actions@github.com commit -qm "가상 아이폰 화면"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" iphone-shots
