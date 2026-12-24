@@ -1,0 +1,35 @@
+1-home success({"app":true,"items":["오이:5","양파:7","두부:2","화장지:12"],"fbAI":"function","fbFam":"object","docs":[1378,4759],"origin":"https://appassets.androidplatform.net"})
+auth=true
+saved=1090 sched=5 pending=31
+first=🍳 오늘의 K-레시피 | 🍳 오늘의 K-레시피: 동그랑땡 | sound=Optional(<UNNotificationSound: 0x60000291f410>)
+tone=bell-80.wav nfce=true bad=true
+2-food success({"app":true,"items":["오이:5","양파:7","두부:2","화장지:12"],"fbAI":"function","fbFam":"object","docs":[1378,4759],"origin":"https://appassets.androidplatform.net"})
+auth=true
+saved=1090 sched=5 pending=31
+first=🍳 오늘의 K-레시피 | 🍳 오늘의 K-레시피: 동그랑땡 | sound=Optional(<UNNotificationSound: 0x600002902990>)
+tone=bell-80.wav nfce=true bad=true
+3-shop success({"app":true,"items":["오이:5","양파:7","두부:2","화장지:12"],"fbAI":"function","fbFam":"object","docs":[4759,1378],"origin":"https://appassets.androidplatform.net"})
+auth=true
+saved=1090 sched=5 pending=31
+first=🍳 오늘의 K-레시피 | 🍳 오늘의 K-레시피: 동그랑땡 | sound=Optional(<UNNotificationSound: 0x600002916b50>)
+tone=bell-80.wav nfce=true bad=true
+4-settings success({"app":true,"items":["오이:5","양파:7","두부:2","화장지:12"],"fbAI":"function","fbFam":"object","docs":[4759,1378],"origin":"https://appassets.androidplatform.net"})
+auth=true
+saved=1090 sched=5 pending=31
+first=🍳 오늘의 K-레시피 | 🍳 오늘의 K-레시피: 동그랑땡 | sound=Optional(<UNNotificationSound: 0x600002901650>)
+tone=bell-80.wav nfce=true bad=true
+5-siri success({"app":true,"items":["오이:5","양파:7","두부:2","화장지:12"],"fbAI":"function","fbFam":"object","docs":[1378,4759],"origin":"https://appassets.androidplatform.net"})
+auth=true
+saved=1090 sched=5 pending=31
+first=🍳 오늘의 K-레시피 | 🍳 오늘의 K-레시피: 동그랑땡 | sound=Optional(<UNNotificationSound: 0x60000291d490>)
+tone=bell-80.wav nfce=true bad=true
+6-privacy success({"app":true,"items":["오이:5","양파:7","두부:2","화장지:12"],"fbAI":"function","fbFam":"object","docs":[4759,1378],"origin":"https://appassets.androidplatform.net"})
+auth=true
+saved=1090 sched=5 pending=31
+first=🍳 오늘의 K-레시피 | 🍳 오늘의 K-레시피: 동그랑땡 | sound=Optional(<UNNotificationSound: 0x600002906140>)
+tone=bell-80.wav nfce=true bad=true
+7-pt success({"app":true,"items":["오이:5","양파:7","두부:2","화장지:12"],"fbAI":"function","fbFam":"object","docs":[4759,1378],"origin":"https://appassets.androidplatform.net"})
+auth=true
+saved=1090 sched=5 pending=31
+first=🍳 오늘의 K-레시피 | 🍳 오늘의 K-레시피: 동그랑땡 | sound=Optional(<UNNotificationSound: 0x60000291aae0>)
+tone=bell-80.wav nfce=true bad=true
